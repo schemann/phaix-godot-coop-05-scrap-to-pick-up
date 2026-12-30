@@ -158,6 +158,8 @@ func _on_synchronized() -> void:
 		# the correction runs in the next tick, where walking takes one tick's time
 		answered = true
 		return
+	if not snapshots.is_empty() and snapshots[-1][0] == snapshot[0]:
+		return # a fast host draws two frames in one tick, and sends that tick twice
 	behind = minf(behind, Engine.get_physics_frames() - snapshot[0])
 	snapshots.append(snapshot)
 
